@@ -3,3 +3,9 @@
   file:
     dest: /usr/local/etc/newsyslog.conf.d
     state: directory
+
+- name: Update newsyslog maillog rotation settings
+  ansible.builtin.replace:
+    path: /etc/newsyslog.conf
+    regexp: '^(/var/log/maillog\s+640\s+)\d+(\s+\*\s+)\S+(\s+JC)$'
+    replace: '\g<1>{{ newsyslog_maillog_count }}\g<2>{{ newsyslog_maillog_when }}\g<3>'

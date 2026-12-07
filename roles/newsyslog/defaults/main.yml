@@ -1,0 +1,3 @@
+---
+newsyslog_maillog_count: 7
+newsyslog_maillog_when: '@T00'
